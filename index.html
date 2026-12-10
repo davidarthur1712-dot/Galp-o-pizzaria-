@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17120e">
+<title>Galpão da Pizza | Pizzaria</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#17120e;
+    --card:#241c16;
+    --gold:#d9ad69;
+    --cream:#f0e3cc;
+    --muted:#b8aa98;
+    --red:#963b25;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'DM Sans',sans-serif;
+}
+
+a { text-decoration:none; color:inherit; }
+
+header {
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#17120ef2;
+    border-bottom:1px solid #ffffff15;
+    padding:17px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo {
+    font-family:'Playfair Display',serif;
+    font-size:27px;
+    font-weight:800;
+    color:var(--gold);
+}
+
+.logo small {
+    display:block;
+    text-align:center;
+    font:10px 'DM Sans',sans-serif;
+    letter-spacing:5px;
+    color:white;
+}
+
+nav {
+    display:flex;
+    gap:23px;
+    flex-wrap:wrap;
+}
+
+nav a {
+    font-size:12px;
+    color:#ddd0bd;
+    transition:.3s;
+}
+
+nav a:hover { color:var(--gold); }
+
+.hero {
+    min-height:570px;
+    display:flex;
+    align-items:center;
+    padding:75px 8%;
+    background:
+    linear-gradient(90deg,#100b08ed,#100b08a8,#100b0860),
+    url("https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600")
+    center/cover;
+}
+
+.hero-content { max-width:650px; }
+
+.eyebrow {
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.hero h1 {
+    font:800 clamp(43px,7vw,76px)/1.1 'Playfair Display',serif;
+    margin:22px 0;
+}
+
+.hero h1 span { color:var(--gold); }
+
+.hero p {
+    color:#e0d4c6;
+    line-height:1.9;
+    max-width:480px;
+    margin-bottom:28px;
+}
+
+.btn {
+    display:inline-block;
+    padding:15px 25px;
+    background:var(--gold);
+    color:#21150d;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px;
+    border-radius:4px;
+    transition:.3s;
+}
+
+.btn:hover {
+    background:#f0d29e;
+    transform:translateY(-3px);
+}
+
+section { padding:75px 7%; }
+
+.section-title {
+    text-align:center;
+    margin-bottom:38px;
+}
+
+.section-title small {
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:10px;
+}
+
+.section-title h2 {
+    font:700 38px 'Playfair Display',serif;
+    margin:12px 0;
+}
+
+.section-title p {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.about {
+    background:#211912;
+    text-align:center;
+}
+
+.about-content {
+    max-width:750px;
+    margin:auto;
+}
+
+.about-content p {
+    color:#d1c2ae;
+    line-height:2;
+    font-size:14px;
+}
+
+/* CARDÁPIO */
+
+.menu-section { background:var(--bg); }
+
+.search-box {
+    max-width:600px;
+    margin:0 auto 25px;
+}
+
+.search-box input {
+    width:100%;
+    padding:16px;
+    background:#281f18;
+    color:white;
+    border:1px solid #594530;
+    border-radius:6px;
+    outline:none;
+    font-size:14px;
+}
+
+.search-box input:focus {
+    border-color:var(--gold);
+}
+
+.filters {
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:35px;
+}
+
+.filters button {
+    padding:11px 18px;
+    border:1px solid #594530;
+    background:transparent;
+    color:var(--cream);
+    border-radius:30px;
+    cursor:pointer;
+    font-size:12px;
+    transition:.3s;
+}
+
+.filters button.active,
+.filters button:hover {
+    background:var(--gold);
+    color:#21150d;
+    border-color:var(--gold);
+}
+
+.menu-heading {
+    font:700 26px 'Playfair Display',serif;
+    color:var(--gold);
+    margin:35px 0 20px;
+    padding-bottom:12px;
+    border-bottom:1px solid #6b5234;
+}
+
+.menu-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:15px;
+}
+
+.item {
+    background:var(--card);
+    padding:20px;
+    border:1px solid #ffffff12;
+    border-radius:6px;
+    transition:.25s;
+}
+
+.item:hover {
+    border-color:var(--gold);
+    transform:translateY(-3px);
+}
+
+.item-top {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+}
+
+.item h3 {
+    font:600 17px 'Playfair Display',serif;
+}
+
+.item .price {
+    color:var(--gold);
+    font-weight:bold;
+    white-space:nowrap;
+    font-size:14px;
+}
+
+.item p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+    margin:12px 0 16px;
+}
+
+.item button {
+    width:100%;
+    background:transparent;
+    color:var(--gold);
+    border:1px solid #8d7048;
+    padding:11px;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:11px;
+}
+
+.item button:hover {
+    background:var(--gold);
+    color:#21150d;
+}
+
+.notice {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
+    margin-top:30px;
+    padding:18px;
+    background:#211912;
+    border-left:3px solid var(--gold);
+}
+
+/* AVALIAÇÕES */
+
+.reviews {
+    background:#211912;
+}
+
+.review-card {
+    max-width:650px;
+    margin:auto;
+    background:var(--card);
+    padding:35px;
+    text-align:center;
+    border:1px solid #ffffff15;
+    border-radius:8px;
+}
+
+.rating {
+    font-size:46px;
+    font-weight:bold;
+    color:var(--gold);
+}
+
+.stars {
+    color:#e8b94f;
+    font-size:24px;
+    margin:10px;
+}
+
+.review-card p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* LOCALIZAÇÃO */
+
+.location { text-align:center; }
+
+.location p {
+    color:var(--muted);
+    line-height:2;
+    margin-bottom:24px;
+}
+
+.contact {
+    background:linear-gradient(120deg,#61301d,#9c4a2b);
+    text-align:center;
+}
+
+.contact h2 {
+    font:700 38px 'Playfair Display',serif;
+    margin-bottom:15px;
+}
+
+.contact p {
+    color:#f0d9c5;
+    line-height:1.9;
+    margin-bottom:25px;
+}
+
+.contact .btn {
+    background:#e4bd80;
+}
+
+footer {
+    background:#0d0907;
+    text-align:center;
+    padding:35px 7%;
+    border-top:1px solid #ffffff15;
+}
+
+footer h2 {
+    font:700 25px 'Playfair Display',serif;
+    color:var(--gold);
+}
+
+footer p {
+    color:#958575;
+    font-size:11px;
+    margin-top:10px;
+}
+
+.whatsapp {
+    position:fixed;
+    bottom:20px;
+    right:18px;
+    z-index:200;
+    background:#25c767;
+    color:white;
+    padding:15px 20px;
+    border-radius:40px;
+    font-size:12px;
+    font-weight:bold;
+    box-shadow:0 5px 20px #0008;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction:column;
+    }
+
+    nav {
+        justify-content:center;
+        gap:14px;
+    }
+
+    nav a { font-size:10px; }
+
+    .hero { min-height:490px; }
+
+    section { padding:60px 5%; }
+
+    .section-title h2 { font-size:30px; }
+
+    .menu-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#inicio" class="logo">
+        GALPÃO
+        <small>DA PIZZA</small>
+    </a>
+
+    <nav>
+        <a href="#inicio">INÍCIO</a>
+        <a href="#sobre">SOBRE</a>
+        <a href="#cardapio">CARDÁPIO</a>
+        <a href="#avaliacoes">AVALIAÇÕES</a>
+        <a href="#localizacao">LOCALIZAÇÃO</a>
+    </nav>
+</header>
+
+<!-- INÍCIO -->
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <div class="eyebrow">GALPÃO DA PIZZA</div>
+
+        <h1>
+            O sabor da<br>
+            tradição em<br>
+            <span>forno a lenha.</span>
+        </h1>
+
+        <p>
+            Uma experiência gastronômica especial,
+            com pizzas preparadas no forno a lenha,
+            ingredientes selecionados e um ambiente
+            pensado para bons momentos.
+        </p>
+
+        <a href="#cardapio" class="btn">
+            EXPLORAR CARDÁPIO
+        </a>
+    </div>
+</section>
+
+<!-- SOBRE -->
+
+<section class="about" id="sobre">
+    <div class="about-content">
+        <div class="section-title">
+            <small>NOSSA HISTÓRIA</small>
+            <h2>Uma experiência especial</h2>
+        </div>
+
+        <p>
+            O Galpão da Pizza reúne tradição e gastronomia
+            em um ambiente especial.
+            <br><br>
+            Com pizzas feitas no forno a lenha, saladas
+            e pães caseiros, nossa proposta é proporcionar
+            momentos agradáveis ao redor da boa comida.
+            <br><br>
+            Um espaço para encontros, celebrações e
+            experiências gastronômicas.
+        </p>
+    </div>
+</section>
+
+<!-- CARDÁPIO -->
+
+<section class="menu-section" id="cardapio">
+
+    <div class="section-title">
+        <small>NOSSAS ESPECIALIDADES</small>
+        <h2>Cardápio</h2>
+        <p>Conheça nossos sabores e encontre sua próxima pizza favorita.</p>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="search"
+            id="search"
+            placeholder="🔎 Buscar pizza, ingrediente ou bebida..."
+        >
+    </div>
+
+    <div class="filters">
+        <button class="active" data-category="todos">Todos</button>
+        <button data-category="salgadas">Pizzas salgadas</button>
+        <button data-category="doces">Pizzas doces</button>
+        <button data-category="bebidas">Bebidas</button>
+        <button data-category="extras">Extras</button>
+    </div>
+
+    <div id="menu-container"></div>
+
+    <div class="notice">
+        <strong>Informações do cardápio</strong><br>
+        • Pizzas com dois ou três sabores são cobradas pelo maior valor.<br>
+        • Todas as pizzas contêm molho de tomate, orégano e azeitonas.<br>
+        • Recheios extras e adicionais: consultar valores.<br>
+        • Preços transcritos do cardápio enviado e sujeitos a confirmação.
+    </div>
+
+</section>
+
+<!-- AVALIAÇÕES -->
+
+<section class="reviews" id="avaliacoes">
+    <div class="section-title">
+        <small>RECONHECIMENTO DOS CLIENTES</small>
+        <h2>Avaliações</h2>
+    </div>
+
+    <div class="review-card">
+        <div class="rating">4,6/5</div>
+        <div class="stars">★★★★★</div>
+
+        <h3>Uma experiência reconhecida!</h3>
+
+        <p>
+            Avaliação informada no perfil da empresa:
+            aproximadamente 2,2 mil avaliações no Google.
+        </p>
+        <br>
+
+        <a class="btn"
+           href="https://www.google.com/search?q=Galpao+da+Pizza+Pompeia+Sao+Paulo+avaliacoes"
+           target="_blank">
+            VER AVALIAÇÕES
+        </a>
+    </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+
+<section class="location" id="localizacao">
+    <div class="section-title">
+        <small>VISITE-NOS</small>
+        <h2>Onde estamos</h2>
+    </div>
+
+    <p>
+        <strong>Galpão da Pizza</strong><br>
+        Rua Dr. Augusto de Miranda, 1156<br>
+        Pompeia – São Paulo – SP<br>
+        CEP 05026-001
+    </p>
+
+    <a class="btn"
+       href="https://www.google.com/maps/search/?api=1&query=Rua+Dr+Augusto+de+Miranda+1156+Pompeia+Sao+Paulo"
+       target="_blank">
+        COMO CHEGAR
+    </a>
+</section>
+
+<!-- CONTATO -->
+
+<section class="contact" id="contato">
+    <h2>Venha conhecer o Galpão!</h2>
+
+    <p>
+        Para informações, pedidos e reservas,
+        entre em contato com nossa equipe.
+        <br>
+        Será um prazer receber você.
+    </p>
+
+    <a class="btn" href="tel:+551138715556">
+        LIGAR: (11) 3871-5556
+    </a>
+    <br><br>
+    <a href="https://www.instagram.com/ogalpaopizzaria/"
+       target="_blank">
+       @OGALPAOPIZZARIA
+    </a>
+</section>
+
+<footer>
+    <h2>GALPÃO DA PIZZA</h2>
+    <p>TRADIÇÃO, GASTRONOMIA E SABOR.</p>
+    <p>Rua Dr. Augusto de Miranda, 1156 – Pompeia – SP</p>
+    <p>(11) 3871-5556</p>
+    <p>© 2026 Galpão da Pizza. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+
+// CARDÁPIO TRANSCRITO DAS FOTOS
+
+const menu = [
+
+{category:"salgadas",name:"À Moda Galpão",price:91.10,desc:"Berinjela ao forno, alcachofra, tomate seco e mussarela."},
+{category:"salgadas",name:"Abobrinha",price:76.10,desc:"Mussarela, abobrinha, alho frito e parmesão."},
+{category:"salgadas",name:"Abobrinha Especial",price:86.50,desc:"Mussarela de búfala, abobrinha, parmesão e alho frito."},
+{category:"salgadas",name:"Alcachofra",price:88.80,desc:"Alcachofra e mussarela."},
+{category:"salgadas",name:"Alho",price:69.20,desc:"Mussarela e alho frito."},
+{category:"salgadas",name:"Alho Poró",price:78.60,desc:"Mussarela, alho poró, Catupiry e rodelas de tomate."},
+{category:"salgadas",name:"Aliche",price:89.90,desc:"Aliche, parmesão e rodelas de tomate."},
+{category:"salgadas",name:"Atum",price:83.00,desc:"Atum e cebola."},
+{category:"salgadas",name:"Atum Especial",price:93.40,desc:"Atum, cebola e mussarela."},
+{category:"salgadas",name:"Bacon",price:75.00,desc:"Mussarela e bacon."},
+{category:"salgadas",name:"Bauru",price:71.30,desc:"Presunto, mussarela e rodelas de tomate."},
+{category:"salgadas",name:"Berinjela",price:73.80,desc:"Berinjela ao forno e mussarela."},
+{category:"salgadas",name:"Brócolis",price:73.80,desc:"Brócolis, mussarela e alho frito."},
+{category:"salgadas",name:"Brócolis Especial",price:82.60,desc:"Brócolis, Catupiry, alho frito e bacon."},
+{category:"salgadas",name:"Calabresa",price:68.90,desc:"Calabresa fatiada e cebola."},
+{category:"salgadas",name:"Calabresinha",price:73.40,desc:"Calabresa moída, pimenta biquinho, ovo e cebola."},
+{category:"salgadas",name:"Caipira",price:82.90,desc:"Frango desfiado, Catupiry e milho."},
+{category:"salgadas",name:"Caponata",price:84.20,desc:"Berinjela, cebola, pimentão, abobrinha, alho e azeite."},
+{category:"salgadas",name:"Caponata Especial",price:92.30,desc:"Berinjela, cebola, pimentão, abobrinha, alho, azeite e mussarela de búfala."},
+{category:"salgadas",name:"Carne Seca",price:94.20,desc:"Carne seca, cebola, pimentão e mussarela."},
+{category:"salgadas",name:"Champignon",price:71.30,desc:"Champignon e mussarela."},
+{category:"salgadas",name:"Champignon Especial",price:88.70,desc:"Champignon, bacon, alho frito, mussarela e Catupiry."},
+{category:"salgadas",name:"Catupiry",price:73.80,desc:"Catupiry."},
+{category:"salgadas",name:"Cinco Queijos",price:88.80,desc:"Mussarela, provolone, gorgonzola, Catupiry e parmesão."},
+{category:"salgadas",name:"Dois Queijos",price:73.40,desc:"Mussarela e Catupiry."},
+{category:"salgadas",name:"Escarola",price:73.80,desc:"Escarola, bacon, alho frito e mussarela."},
+{category:"salgadas",name:"Especial",price:94.60,desc:"Blanquet de peito de peru, mussarela de búfala, tomate e manjericão."},
+{category:"salgadas",name:"Frango com Catupiry",price:79.90,desc:"Frango desfiado e Catupiry."},
+{category:"salgadas",name:"Gorgonzola",price:79.70,desc:"Gorgonzola e rodelas de tomate."},
+{category:"salgadas",name:"Lombo",price:76.10,desc:"Lombo e Catupiry."},
+{category:"salgadas",name:"Marguerita",price:72.40,desc:"Mussarela, rodelas de tomate, parmesão e manjericão."},
+{category:"salgadas",name:"Marguerita Especial",price:80.70,desc:"Mussarela de búfala, rodelas de tomate, parmesão e manjericão."},
+{category:"salgadas",name:"Milho",price:71.90,desc:"Milho e mussarela."},
+{category:"salgadas",name:"Misto Quente",price:71.20,desc:"Presunto e mussarela."},
+{category:"salgadas",name:"Mussarela",price:68.90,desc:"Mussarela."},
+{category:"salgadas",name:"Napolitana",price:70.30,desc:"Mussarela, rodelas de tomate e parmesão."},
+{category:"salgadas",name:"Nordestina",price:93.30,desc:"Carne seca, pimenta biquinho e Catupiry."},
+{category:"salgadas",name:"Palmito",price:86.50,desc:"Palmito e mussarela."},
+{category:"salgadas",name:"Peito de Peru",price:86.50,desc:"Peito de peru, palmito e Catupiry."},
+{category:"salgadas",name:"Pepperoni",price:84.20,desc:"Mussarela e pepperoni."},
+{category:"salgadas",name:"Pesto",price:89.50,desc:"Mussarela, pesto de manjericão, tomate e nozes picadas."},
+{category:"salgadas",name:"Pizzaiolo",price:86.50,desc:"Calabresa, bacon, pimentão e mussarela."},
+{category:"salgadas",name:"Portuguesa",price:76.10,desc:"Presunto, ovos, cebola, ervilha e mussarela."},
+{category:"salgadas",name:"Portuguesa Especial",price:82.60,desc:"Presunto, ovos, cebola, ervilha, palmito e Catupiry."},
+{category:"salgadas",name:"Quatro Queijos",price:82.70,desc:"Mussarela, provolone, Catupiry e parmesão."},
+{category:"salgadas",name:"Romana",price:98.70,desc:"Mussarela e aliche."},
+{category:"salgadas",name:"Rúcula",price:81.70,desc:"Mussarela, tomate seco e rúcula."},
+{category:"salgadas",name:"Rúcula Especial",price:85.40,desc:"Mussarela de búfala, tomate seco e rúcula."},
+{category:"salgadas",name:"Siciliana",price:74.90,desc:"Champignon, bacon e mussarela."},
+{category:"salgadas",name:"Shimeji",price:89.90,desc:"Mussarela e shimeji."},
+{category:"salgadas",name:"Shitake",price:89.90,desc:"Mussarela e shitake."},
+{category:"salgadas",name:"Tomate Seco",price:77.50,desc:"Mussarela e tomate seco."},
+{category:"salgadas",name:"Tomate Seco Especial",price:84.20,desc:"Mussarela de búfala e tomate seco."},
+{category:"salgadas",name:"Toscana",price:73.40,desc:"Calabresa, cebola e mussarela."},
+{category:"salgadas",name:"Três Queijos",price:76.50,desc:"Mussarela, provolone e Catupiry."},
+{category:"salgadas",name:"Vegetariana",price:79.70,desc:"Escarola, palmito, ervilha, alho frito, cebola e tomate."},
+{category:"salgadas",name:"Viena",price:88.80,desc:"Lombo, champignon e Catupiry."},
+{category:"salgadas",name:"Italianinha",price:70.30,desc:"Molho, mussarela, molho extra e parmesão."},
+{category:"salgadas",name:"Cebola Crispy",price:73.80,desc:"Mussarela, parmesão e cebola crispy."},
+
+{category:"doces",name:"Banana",price:62.80,desc:"Banana, leite condensado ou açúcar e canela em pó."},
+{category:"doces",name:"Chocolate",price:62.80,desc:"Chocolate ao leite."},
+{category:"doces",name:"Chocofruta",price:68.90,desc:"Chocolate ao leite e fruta."},
+{category:"doces",name:"Romeu e Julieta",price:64.40,desc:"Goiabada e Catupiry ou mussarela."},
+
+{category:"bebidas",name:"Refrigerante lata 350 ml",price:8.30,desc:"Consulte os sabores disponíveis."},
+{category:"bebidas",name:"Suco Natural",price:11.90,desc:"Consulte os sabores disponíveis."},
+{category:"bebidas",name:"Água de Coco",price:10.90,desc:""},
+{category:"bebidas",name:"Água Mineral com Gás",price:7.50,desc:""},
+{category:"bebidas",name:"Água Mineral sem Gás",price:7.00,desc:""},
+{category:"bebidas",name:"H2O / Limoneto",price:10.90,desc:""},
+{category:"bebidas",name:"Café",price:8.90,desc:""},
+
+{category:"extras",name:"Borda Recheada com Catupiry",price:13.90,desc:"Adicional para sua pizza."},
+{category:"extras",name:"Recheio Extra / Adicional",price:null,desc:"Consulte os valores disponíveis."}
+
+];
+
+const labels = {
+    salgadas:"Pizzas Salgadas",
+    doces:"Pizzas Doces",
+    bebidas:"Bebidas",
+    extras:"Adicionais"
+};
+
+let activeCategory = "todos";
+
+const container = document.getElementById("menu-container");
+const search = document.getElementById("search");
+
+function formatPrice(price) {
+    if (price === null) return "Consultar";
+    return price.toLocaleString("pt-BR", {
+        style:"currency",
+        currency:"BRL"
+    });
+}
+
+function renderMenu() {
+    const query = search.value.toLowerCase().trim();
+
+    const categories = activeCategory === "todos"
+        ? ["salgadas","doces","bebidas","extras"]
+        : [activeCategory];
+
+    container.innerHTML = "";
+
+    categories.forEach(category => {
+        const filtered = menu.filter(item => {
+            const matchesCategory = item.category === category;
+            const matchesSearch =
+                item.name.toLowerCase().includes(query) ||
+                item.desc.toLowerCase().includes(query);
+
+            return matchesCategory && matchesSearch;
+        });
+
+        if (!filtered.length) return;
+
+        const title = document.createElement("h3");
+        title.className = "menu-heading";
+        title.textContent = labels[category];
+
+        const grid = document.createElement("div");
+        grid.className = "menu-grid";
+
+        filtered.forEach(item => {
+            const card = document.createElement("article");
+            card.className = "item";
+
+            const top = document.createElement("div");
+            top.className = "item-top";
+
+            const name = document.createElement("h3");
+            name.textContent = item.name;
+
+            const price = document.createElement("span");
+            price.className = "price";
+            price.textContent = formatPrice(item.price);
+
+            const description = document.createElement("p");
+            description.textContent = item.desc || "Consulte informações.";
+
+            const button = document.createElement("button");
+            button.textContent = "CONSULTAR DISPONIBILIDADE";
+
+            button.onclick = () => {
+                const msg = "Olá! Gostaria de informações sobre " +
+                    item.name + " no Galpão da Pizza.";
+
+                window.location.href =
+                    "tel:+551138715556";
+            };
+
+            top.append(name, price);
+            card.append(top, description, button);
+            grid.appendChild(card);
+        });
+
+        container.append(title, grid);
+    });
+
+    if (!container.children.length) {
+        container.textContent = "Nenhum item encontrado.";
+    }
+}
+
+document.querySelectorAll(".filters button").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".filters button")
+            .forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+        renderMenu();
+    });
+});
+
+search.addEventListener("input", renderMenu);
+
+renderMenu();
+
+</script>
+
+</body>
+</html>
